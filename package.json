@@ -7,6 +7,7 @@
     "test": "node --test tests/api.mjs",
     "dev": "vite",
     "build": "tsc && vite build",
+    "start": "node --import tsx server.mjs",
     "lint": "eslint src api",
     "e2e": "node tests/browser.mjs"
   },
@@ -41,6 +42,7 @@
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.79.0",
     "vite": "^8.4.6",
-    "zod": "^4.6.7"
+    "zod": "^4.6.7",
+    "tsx": "^4.19.2"
   }
 }
