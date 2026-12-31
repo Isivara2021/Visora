@@ -1,0 +1,413 @@
+@import "tailwindcss";
+@import "@fontsource/dm-sans/400.css";
+@import "@fontsource/dm-sans/600.css";
+@import "@fontsource/cormorant-garamond/500.css";
+@import "@fontsource/cormorant-garamond/500-italic.css";
+@import "@fontsource/caveat/500.css";
+:root {
+  font:
+    16px "DM Sans",
+    sans-serif;
+  background: #faf8f2;
+  color: #282c23;
+  --olive: #47563b;
+  scroll-behavior: auto;
+}
+svg {
+  display: inline-block;
+  vertical-align: middle;
+}
+header,
+footer,
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 6%;
+  gap: 16px;
+  border-bottom: 1px solid #313a2720;
+  font-size: 14px;
+}
+footer,
+.bar {
+  flex-wrap: wrap;
+  text-transform: capitalize;
+}
+.logo {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  font: 500 32px "Cormorant Garamond";
+  letter-spacing: 4px;
+}
+.logo svg,
+small,
+em {
+  color: #62704f;
+}
+nav {
+  display: flex;
+  gap: 36px;
+}
+a:hover,
+button:hover {
+  opacity: 0.75;
+}
+button,
+a {
+  cursor: pointer;
+  transition: 0.2s;
+}
+button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.primary,
+.outlineBtn,
+.chip,
+.panel button,
+.bar button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 11px 17px;
+  border: 1px solid #414a3433;
+  border-radius: 8px;
+  font-size: 14px;
+}
+.primary,
+.active,
+.panel .primary {
+  background: var(--olive);
+  color: white;
+  padding: 15px 23px;
+}
+header .primary {
+  padding: 12px 18px;
+}
+.hero {
+  display: grid;
+  grid-template-columns: 48% 52%;
+  align-items: center;
+  padding: 4vw 6% 5vw;
+  max-width: 1680px;
+  margin: auto;
+}
+small {
+  font-size: 11px;
+  letter-spacing: 2.2px;
+  font-weight: 600;
+}
+small svg {
+  margin-right: 7px;
+}
+h1,
+h2,
+h3 {
+  font:
+    500 3.4rem/1.04 "Cormorant Garamond",
+    Georgia;
+}
+h1 {
+  font-size: min(6.7vw, 111px);
+  letter-spacing: -0.052em;
+  margin: 26px 0;
+}
+h2 {
+  margin: 14px 0 38px;
+}
+h3 {
+  font-size: 29px;
+  margin: 15px 0;
+}
+p,
+aside {
+  color: #62655b;
+  line-height: 1.65;
+}
+.hero p {
+  max-width: 444px;
+  font-size: 18px;
+  margin-bottom: 32px;
+}
+aside {
+  margin: 16px 0 10px;
+  font-size: 13px;
+}
+.scene {
+  position: relative;
+  aspect-ratio: 1.08;
+  container-type: inline-size;
+}
+figure,
+.scene article {
+  position: absolute;
+  background: #fffcf6;
+  padding: 1.25%;
+  box-shadow:
+    0 5px 16px #39240929,
+    0 1px 2px #54370c20;
+}
+figure img,
+.swatch img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  min-height: 0;
+}
+figure:nth-child(1) {
+  left: 6%;
+  top: 5%;
+  width: 47%;
+  height: 57%;
+  rotate: -7deg;
+}
+figure:nth-child(2) {
+  right: 3%;
+  top: 8%;
+  width: 45%;
+  height: 43%;
+  rotate: 6deg;
+}
+figure:nth-child(3) {
+  left: 1%;
+  bottom: 4%;
+  width: 39%;
+  height: 40%;
+  rotate: 5deg;
+}
+figure:nth-child(4) {
+  right: 4%;
+  bottom: 7%;
+  width: 47%;
+  height: 47%;
+  rotate: -5deg;
+}
+figure:nth-child(5) {
+  left: 32%;
+  bottom: 0;
+  width: 30%;
+  height: 32%;
+  rotate: -9deg;
+}
+.scene article {
+  left: 32%;
+  top: 37%;
+  width: 39%;
+  padding: 4% 1% 2%;
+  rotate: 4deg;
+  text-align: center;
+  font: 500 5.5cqw/1 "Caveat";
+  background: #fff9eb;
+}
+.scene span {
+  display: block;
+  color: #7d7955;
+}
+figure:first-child:after,
+.scene article:before,
+figure:nth-child(4):after {
+  content: "";
+  position: absolute;
+  width: 39%;
+  height: 4.7cqw;
+  left: 30%;
+  top: -2cqw;
+  rotate: -5deg;
+  background: repeating-linear-gradient(88deg, #cfb89099, #e2cfadba 2px);
+}
+figure:nth-child(4):after {
+  left: 72%;
+  top: 88%;
+  rotate: -39deg;
+}
+.branch {
+  position: absolute;
+  bottom: 1%;
+  right: 0;
+  width: 17%;
+  rotate: 17deg;
+  color: #596343;
+  fill: currentColor;
+}
+.scene b,
+.scene i {
+  position: absolute;
+  color: #ab8447;
+  font: 9cqw Georgia;
+  right: -1%;
+  top: -3%;
+}
+.scene i {
+  font-size: 5cqw;
+  right: 6%;
+  top: -4%;
+}
+section {
+  text-align: center;
+  padding: 72px 7%;
+}
+section:nth-of-type(odd) {
+  background: #eeefe6;
+}
+.swatch {
+  display: grid;
+  height: 240px;
+  gap: 6px;
+  padding: 14px;
+  grid-template-rows: 55% 42%;
+  margin-bottom: 12px;
+}
+section .outlineBtn {
+  margin-top: 24px;
+}
+.mobile {
+  display: none;
+}
+.panel {
+  max-width: 840px;
+  margin: 40px auto;
+  padding: 28px;
+}
+.panel > * {
+  margin-bottom: 18px;
+}
+input:not([type="color"], [type="checkbox"], [type="range"]),
+textarea,
+select {
+  display: block;
+  background: white;
+  border: 1px solid #dadad0;
+  border-radius: 7px;
+  padding: 12px;
+  width: 100%;
+  margin: 8px 0;
+}
+label {
+  display: block;
+  margin: 18px 0;
+}
+.panel button {
+  margin: 4px;
+}
+progress {
+  width: 100%;
+  accent-color: var(--olive);
+}
+.studio {
+  display: grid;
+  grid-template-columns: 184px 1fr 210px;
+  min-height: 72vh;
+}
+.tools {
+  padding: 12px;
+  overflow: auto;
+}
+.tools button {
+  padding: 8px;
+  font-size: 14px;
+  border-bottom: 1px solid #ddd;
+  display: block;
+  width: 100%;
+  text-align: left;
+}
+.tools button:hover {
+  background: #deded4;
+}
+.workspace {
+  overflow: auto;
+  background: #dedfd9;
+  padding: 16px;
+  min-width: 0;
+}
+.canvas-container {
+  margin: auto;
+  box-shadow: 0 2px 12px #0002;
+}
+@media (max-width: 950px) {
+  nav,
+  header .primary {
+    display: none;
+  }
+  .mobile {
+    display: block;
+  }
+  nav.open {
+    display: grid;
+    position: absolute;
+    background: #fff;
+    right: 5%;
+    top: 80px;
+    padding: 22px;
+    z-index: 4;
+  }
+  .hero {
+    display: flex;
+    flex-direction: column;
+    padding: 50px 6%;
+    gap: 40px;
+  }
+  .scene {
+    width: min(95%, 620px);
+  }
+  h1 {
+    font-size: 13vw;
+  }
+  .studio {
+    display: flex;
+    flex-direction: column;
+  }
+  .workspace {
+    order: -1;
+  }
+  .tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .tools button,
+  .tools select {
+    width: auto;
+  }
+  h2 {
+    font-size: 42px;
+  }
+  .logo {
+    font-size: 24px;
+  }
+}
+
+.studio .tools {
+  font-size: 14px;
+}
+.tools input {
+  max-width: 100%;
+}
+.bar {
+  text-transform: none;
+}
+.tools img {
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+.tools label {
+  overflow-wrap: anywhere;
+}
+.tools > div.grid {
+  max-height: 380px;
+  overflow: auto;
+}
+@media (max-width: 950px) {
+  .tools > div.grid {
+    display: flex;
+    max-width: 100%;
+    overflow: auto;
+  }
+  .tools > div.grid button {
+    min-width: 84px;
+  }
+  header {
+    flex-wrap: wrap;
+  }
+}

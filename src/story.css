@@ -1,0 +1,424 @@
+:root {
+  background: #fffcf6;
+  color: #33264e;
+  --olive: #6742de;
+  --purple: #6742de;
+}
+h1,
+h2,
+h3,
+.logo {
+  font-family: "DM Sans", sans-serif;
+  font-weight: 900;
+  letter-spacing: -0.045em;
+  overflow-wrap: anywhere;
+}
+.logo {
+  font-size: 33px;
+  color: var(--purple);
+  gap: 4px;
+}
+.logo .pip {
+  width: 42px;
+}
+small,
+em {
+  color: var(--purple);
+  font-style: normal;
+}
+p,
+aside {
+  color: #655d76;
+}
+header {
+  font-weight: 600;
+}
+.primary,
+.panel .primary {
+  background: #7049eb;
+  border: none;
+  border-radius: 16px;
+  font-weight: 700;
+  box-shadow: 0 5px #4e2dbd;
+  color: white;
+  min-height: 50px;
+}
+.primary:active,
+.answers button:active {
+  transform: translateY(3px);
+  box-shadow: none;
+}
+.hero {
+  padding-block: 4.5vw;
+}
+.hero h1 {
+  font-size: clamp(56px, 6.9vw, 110px);
+  line-height: 1.01;
+  margin: 18px 0;
+}
+section:nth-of-type(odd) {
+  background: #f0ebff;
+}
+.postcard {
+  position: relative;
+  aspect-ratio: 500/370;
+  container-type: inline-size;
+  width: 100%;
+}
+.postcard figure {
+  rotate: -12deg;
+  inset: 7% auto auto 6%;
+  width: 47%;
+  height: 75%;
+  padding: 2%;
+  border-radius: 4%;
+  background: white;
+  font: 500 4.5cqw Caveat;
+  text-align: center;
+  box-shadow: 0 8px 16px #35295d26;
+}
+.postcard figure img {
+  height: 85%;
+  border-radius: 5%;
+}
+.postcard figure + figure {
+  rotate: 12deg;
+  left: 50%;
+  top: 18%;
+  width: 43%;
+  height: 68%;
+}
+.postcard figure:after {
+  content: "";
+  position: absolute;
+  left: 30%;
+  top: -4%;
+  background: #ffacbadb;
+  width: 40%;
+  height: 10%;
+  rotate: -5deg;
+}
+.postcard figure + figure:after {
+  background: #7be0c9df;
+}
+.postcard .pip {
+  position: absolute;
+  bottom: -1%;
+  left: 31%;
+  width: 43%;
+  rotate: 6deg;
+}
+.postcard b,
+.postcard i,
+.postcard strong {
+  position: absolute;
+  top: 0;
+  right: 3%;
+  font: 9cqw Georgia;
+  color: #ffa51b;
+}
+.postcard i {
+  top: 79%;
+  left: 10%;
+  color: #8256eb;
+}
+.postcard strong {
+  top: 78%;
+  right: 10%;
+  rotate: 14deg;
+  color: #fc6896;
+}
+.quest {
+  margin: auto;
+  width: min(100%, 590px);
+  padding: 0 22px;
+  min-height: 100dvh;
+}
+.rail,
+.dock,
+.guide,
+.answers button,
+.rail strong {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.rail {
+  padding: 14px 0;
+  position: sticky;
+  top: 0;
+  background: #fffcf6;
+  z-index: 2;
+}
+.rail button,
+.rail a {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  min-width: 34px;
+}
+.rail strong {
+  white-space: nowrap;
+  gap: 5px;
+  font-size: 14px;
+}
+progress {
+  appearance: none;
+  border: 0;
+  height: 14px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #e7e2f1;
+}
+progress::-webkit-progress-bar {
+  background: #e7e2f1;
+}
+progress::-webkit-progress-value {
+  border-radius: 12px;
+  background: #8559f6;
+  transition: width 0.35s;
+}
+.quest form {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100dvh - 72px);
+  padding-top: clamp(8px, 3vh, 30px);
+}
+.quest small {
+  text-align: center;
+  letter-spacing: 1.35px;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+.guide {
+  margin: 20px 0;
+  gap: 16px;
+}
+.guide .pip {
+  width: 28%;
+  flex: none;
+}
+.guide div {
+  position: relative;
+  background: white;
+  border: 2px solid #e3ddf1;
+  border-radius: 21px;
+  box-shadow: 0 3px #eee8f8;
+  padding: 15px;
+  line-height: 1.4;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.guide div:before {
+  content: "";
+  position: absolute;
+  left: -9px;
+  top: 45%;
+  border: solid #e3ddf1;
+  border-width: 0 0 2px 2px;
+  width: 15px;
+  height: 15px;
+  background: white;
+  rotate: 45deg;
+}
+.quest h1 {
+  font-size: clamp(25px, 5vw, 32px);
+  line-height: 1.15;
+  margin: 8px 0;
+}
+.quest p {
+  font-size: 14px;
+}
+.quest input:not([type="file"]),
+.quest textarea {
+  font-size: 17px;
+  border: 2px solid #dfdaeb;
+  padding: 15px;
+  border-radius: 16px;
+  outline-color: var(--purple);
+  margin: 12px 0;
+}
+.quest .privacy {
+  font-size: 13px;
+}
+.answers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 12px 0 8px;
+}
+.answers button {
+  border: 2px solid #e4dfee;
+  border-radius: 16px;
+  background: white;
+  padding: 12px;
+  min-height: 58px;
+  box-shadow: 0 3px #e4dfee;
+  line-height: 1.2;
+  font-weight: 600;
+  font-size: 15px;
+  text-align: left;
+  gap: 8px;
+  position: relative;
+  overflow-wrap: anywhere;
+}
+.answers button span {
+  font-size: 24px;
+}
+.answers button[aria-pressed="true"] {
+  border-color: #8159ed;
+  box-shadow: 0 3px #8159ed;
+  background: #f0eaff;
+  color: #5531c0;
+}
+.answers svg {
+  position: absolute;
+  right: -6px;
+  top: -7px;
+  background: #7346ed;
+  color: white;
+  border-radius: 50%;
+  padding: 2px;
+}
+.more {
+  padding: 12px 0;
+  color: var(--purple);
+  font-weight: 600;
+  font-size: 14px;
+}
+.dock {
+  margin-top: auto;
+  position: sticky;
+  bottom: 0;
+  padding: 14px 0 max(24px, env(safe-area-inset-bottom));
+  background: #fffcf6;
+  z-index: 1;
+}
+.dock button {
+  min-height: 52px;
+  padding-inline: 20px;
+  font-weight: 600;
+}
+.dock .primary {
+  flex: 1;
+  font-size: 17px;
+}
+.review .pip {
+  width: 105px;
+}
+.review p {
+  overflow-wrap: anywhere;
+}
+.review > div {
+  border-bottom: 1px solid #ddd4ed;
+  padding-bottom: 14px;
+}
+.review > div button {
+  border: none;
+  color: #5d36c5;
+  font-weight: 600;
+  text-align: left;
+  padding: 6px 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .guide,
+  .answers {
+    animation: arrive 0.28s ease-out;
+  }
+  .guide .pip,
+  .postcard .pip {
+    animation: float 3s ease-in-out infinite;
+  }
+  @keyframes arrive {
+    from {
+      opacity: 0;
+      translate: 0 10px;
+    }
+  }
+  @keyframes float {
+    50% {
+      translate: 0 -6px;
+    }
+  }
+}
+@media (max-width: 950px) {
+  .hero {
+    flex-direction: column-reverse;
+    text-align: center;
+    gap: 18px;
+    padding: 18px 5% 40px;
+  }
+  .postcard {
+    width: min(78%, 380px);
+  }
+  .hero h1 {
+    font-size: clamp(46px, 12vw, 66px);
+    margin: 10px 0;
+  }
+  .hero p {
+    font-size: 16px;
+    margin: 0 auto 18px;
+    line-height: 1.45;
+  }
+  .hero .flex {
+    justify-content: center;
+    gap: 16px;
+  }
+  .hero .primary {
+    width: 100%;
+  }
+  .hero aside {
+    margin: 10px 0;
+  }
+  header {
+    padding: 10px 5%;
+    gap: 8px;
+  }
+  .logo {
+    font-size: 27px;
+  }
+  header .flex {
+    gap: 14px;
+  }
+  h2 {
+    font-size: 32px;
+  }
+}
+@media (max-width: 480px) {
+  .guide {
+    margin: 14px 0;
+  }
+  .guide div {
+    font-size: 15px;
+    padding: 12px;
+  }
+  .answers button {
+    padding: 10px;
+    font-size: 14px;
+    min-height: 54px;
+  }
+  .quest {
+    padding-inline: 16px;
+  }
+  .rail {
+    padding: 8px 0;
+  }
+  .quest form {
+    min-height: calc(100dvh - 60px);
+    padding-top: 8px;
+  }
+  .panel {
+    padding: 18px;
+    margin-top: 20px;
+  }
+}
+.postcard figure {
+  text-align: left;
+  text-indent: 2%;
+  font-size: 3.6cqw;
+}
+.postcard figure + figure {
+  text-align: right;
+  padding-right: 3%;
+}
