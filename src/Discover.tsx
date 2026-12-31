@@ -64,7 +64,7 @@ export default function Discover({
     try {
       let b = board(
         template,
-        answers["15.5"] || answers["15.0"] || names[template],
+        answers["15.5"] || answers["15.0"] || "Vihara’s adventures",
         photos,
         [
           ...new Set(
