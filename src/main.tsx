@@ -61,7 +61,7 @@ function App() {
       window.removeEventListener("hashchange", navigate);
     };
   }, []);
-  if (user === null) return <p>Opening Visora…</p>;
+  if (user === null) return <p>Opening Vihara's Vision Board…</p>;
   return <Pages key={user} user={user} route={route} />;
 }
 function Pages({ user, route }: { user: string; route: string }) {
@@ -267,7 +267,7 @@ function Pages({ user, route }: { user: string; route: string }) {
               {route === "privacy"
                 ? "Guest work stays in this browser. Account data and uploads are stored in Supabase. AI generation sends text to Google and queries to image providers. Share links display snapshots until revoked. Delete boards from your dashboard."
                 : route === "terms"
-                  ? "Only upload content you have rights to use. Review generated content and provider licenses before publishing. Visora is for creative reflection and cannot guarantee outcomes."
+                  ? "Only upload content you have rights to use. Review generated content and provider licenses before publishing. Vihara's Vision Board is for creative reflection and cannot guarantee outcomes."
                   : import.meta.env.VITE_CONTACT ||
                     "Contact details have not been configured."}
             </main>

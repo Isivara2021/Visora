@@ -10,14 +10,14 @@ import {
   Download,
 } from "lucide-react";
 import { Button } from "./Button";
-import { Pip } from "./Pip";
+import { Isii } from "./Pip";
 import { names, colors, sample } from "./core";
 import { useState } from "react";
 export function Logo() {
   return (
     <a href="#" className="logo">
-      <Pip />
-      visora
+      <Isii />
+      vihara's vision board
     </a>
   );
 }
@@ -103,13 +103,17 @@ export default function Home({
             <Sparkles size={16} /> A VISION BOARD ADVENTURE
           </small>
           <h1>
-            Dream big.
+            Dream sweetly, Vihara.
             <br />
-            <em>Start small.</em>
+            <em>Isii’s got the map.</em>
           </h1>
           <p>
-            Join Pip on a trip to your future. Pick your favorite moments and
-            turn them into a vision board with AI.
+            Join Isii on a trip to your future, where coffee is strong, the
+            passport is always half-packed, and every dance break is strategic.
+            Expect chocolates, roses, flowers, chess moves, and little adventures
+            — Isii has quite the itinerary for you, sweetie.
+            Pick your favorite moments and turn them into Vihara's vision
+            board with AI.
           </p>
           <div className="flex flex-wrap gap-6 items-center">
             {start}
@@ -122,7 +126,7 @@ export default function Home({
             My boards <ArrowUpRight size={15} />
           </a>
         </div>
-        <div className="postcard" aria-label="Pip with a travel vision board">
+        <div className="postcard" aria-label="Isii with Vihara's vision board">
           <svg viewBox="0 0 500 370" aria-hidden="true">
             <path
               d="M25 183 Q-20 17 200 23 T475 145 T355 341 T25 183"
@@ -144,7 +148,7 @@ export default function Home({
             <img src="/3.webp" />
             Breathe
           </figure>
-          <Pip happy />
+          <Isii happy />
           <b>✦</b>
           <i>✦</i>
           <strong>♡</strong>
@@ -155,8 +159,8 @@ export default function Home({
         <h2>How it works</h2>
         <div className="grid gap-8 sm:grid-cols-4">
           {[
-            "Discover yourself",
-            "Share your dreams",
+            "Discover yourself (coffee first)",
+            "Share your dreams (dramatically)",
             "Let AI connect the dots",
             "Make it your own",
           ].map((x, i) => (
@@ -166,8 +170,8 @@ export default function Home({
               <p>
                 {
                   [
-                    "Explore your values and personal style.",
-                    "Write down goals and add favorite photos.",
+                    "Explore your values, your coffee order, and your personal style.",
+                    "Write down goals, travel dreams, and the next dance move.",
                     "Translate your answers into colors, images and words.",
                     "Arrange each piece and download your board.",
                   ][i]

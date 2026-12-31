@@ -1,5 +1,5 @@
 import { ArrowLeft, ArrowRight, Check, Star, X } from "lucide-react";
-import { Pip } from "./Pip";
+import { Isii } from "./Pip";
 import type { Draft } from "./core";
 import stages from "./questions.json";
 import styles from "./styles.json";
@@ -44,16 +44,16 @@ const icons = [
 ];
 const choices = [
   "Dreamer|Creator|Explorer|Caregiver|Leader",
-  "Slow living|City energy|Family time|Independence",
+  "Slow living|City energy|Family time|Independence|Coffee|Chocolates|Roses|Flowers",
   "Student|Employed|Freelance|Business owner|In transition",
   "Savings|Debt freedom|Home ownership|Generosity",
   "Languages|Design|Technology|Leadership",
-  "Italy|Japan|France|Iceland|Indonesia",
+  "Italy|Japan|France|Iceland|Indonesia|Travelling|Adventures",
   "Yoga|Walking|Running|Swimming|Dance",
   "Close friendships|Community|Romance|Family",
   "A country cottage|City apartment|Beach house",
   "Sunrise|Coffee|Journaling|Meditation",
-  "Painting|Writing|Gardening|Photography",
+  "Painting|Writing|Gardening|Photography|Dancing",
   "Art|Books|A camera|A car",
   "Confidence|Curiosity|Patience|Gratitude",
   "",
@@ -103,7 +103,7 @@ const art = [
   "Film grain|Golden hour|Black and white|Candid|Aerial|Close-ups",
   "Calm|Energetic|Nostalgic|Romantic|Bold|Dreamy",
   "Scrapbook|Magazine|Panorama",
-  "Tape|Stars|Flowers|Hearts|Postmarks|Minimal",
+  "Tape|Stars|Flowers|Roses|Hearts|Postmarks|Minimal",
 ];
 const priorities = [
   "",
@@ -144,24 +144,24 @@ export function Story({
   const { step: s, profile = {}, answers: a, photos } = d;
   const intro = d.intro ?? 0,
     j = d.detail ?? 0,
-    n = profile.name?.trim() || "friend";
+    n = profile.name?.trim() || "Vihara";
   const lines = [
-    `Hey ${n}! A postcard just arrived from future you. The door on the front swings open… Who’s stepping through?`,
-    `${a["0.0"]?.includes("Explorer") ? "An explorer! Grab the map." : "Come on in, " + n + "!"} It’s five years from today. Take a look around.`,
+    `Hey ${n}! A postcard just arrived from future you. The door on the front swings open… Who’s stepping through? Isii hopes she brought coffee.`,
+    `${a["0.0"]?.includes("Explorer") ? "An explorer! Grab the map." : "Come on in, " + n + "!"} It’s five years from today. Take a look around — no chess clock, just good timing.`,
     `A little workshop has your name on it, ${n}. Let’s draw a path from today to your dream job.`,
-    "Behind the workshop, a well sparkles with coins. Each one stands for something you want to make possible.",
-    `A hidden library! Every book teaches you a new skill, ${n}. Pick a shelf.`,
-    "Inside a book you find a train ticket. The destination is blank.",
-    `${a["5.0"] ? "First stop, " + a["5.0"].split(", ")[0].slice(0, 35) + "!" : "We’ve arrived!"} There’s a sunny park just outside the station.`,
+    "Make thy move, sweetie! Isii found a wishing well. Shall we save for adventures, a cosy home, or a coffee budget of royal proportions?",
+    `A hidden library, ${n}! Come hither — Isii saved you a seat. What would you love to learn? Outwitting me at chess is already rather easy.`,
+    "Inside a book you find a train ticket. The destination is blank, which is thrilling — and mildly suspicious. Pack the dancing shoes.",
+    `${a["5.0"] ? "First stop, " + a["5.0"].split(", ")[0].slice(0, 35) + "!" : "We’ve arrived!"} A little dance break, sweetie? Isii has two left feet, but excellent enthusiasm. How would you like to move?`,
     `Look, ${n}! Someone spread a picnic blanket under the trees. Save a seat for your favorite people.`,
     "A path leads from the picnic to a front door. The key in your pocket fits perfectly.",
-    `Good morning, ${n}! Sunlight slips through the curtains${a["8.0"] ? " of your new home" : ""}. You have an hour all to yourself.`,
-    "You spot a spare room with a big empty table. There’s space for a new hobby here.",
+    `Good morrow, ${n}! Isii has put the kettle on. Coffee, a fresh diary page, and an hour just for you — what does your lovely morning look like?`,
+    "You spot a spare room with a big empty table. There’s space for a diary, a chessboard, and one extremely serious coffee ceremony.",
     "The market is open! Find something that makes your new life a little more fun.",
     `In a shop window, future ${n} smiles back. What helped you become that person?`,
-    "The postcard is filling up with sketches. Let’s give your world some color.",
+    "Behold, sweetie: thy very own little world! Isii is holding the paintbrush. Shall we dress it in café browns, dreamy pastels, or something entirely Vihara?",
     `${n}, tuck a favorite photo or a few words into the envelope. Private pictures stay out of AI requests. You can skip this stop.`,
-    `Time to write back, ${n}. What should future you remember about the dreams you have today?`,
+    `Dear diary, today ${n} made room for her dreams. Your turn, sweetie: what shall we write to future you? Isii promises not to spill coffee on this page.`,
   ];
   const pre = intro < 3,
     step = pre ? intro : s + 3,
@@ -282,16 +282,16 @@ export function Story({
             : "Chapter " + (s + 1) + "  ·  " + chapters[s]}
         </small>
         <div className="guide">
-          <Pip happy={(!!picked.length && !pre) || intro === 2} />
+          <Isii happy={(!!picked.length && !pre) || intro === 2} />
           <div>
             {pre
               ? [
-                  "Hi! I’m Pip. I found a postcard from the future. Is it yours?",
-                  `Nice to meet you, ${n}! Let’s fill in your travel pass.`,
-                  `One last detail, ${n}. Then we’ll open the postcard!`,
+                  "Good morrow, Vihara! I’m Isii, your little dream-planning companion. Come along, sweetie — I’ve a postcard from your future and absolutely no sense of direction. Shall we make your vision board?",
+                  `Nice to meet you, ${n}! Let’s fill in your travel pass — coffee in one hand, grand plans in the other.`,
+                  `One last detail, ${n}. Then we’ll open the postcard and let the diary-worthy plot begin!`,
                 ][intro]
               : j
-                ? `Let’s zoom in, ${n}. ${j >= requiredCount ? "This one’s optional." : "Question " + current + " of " + total + "."}`
+                ? `${["A little more detail, " + n + "? Isii is all ears.", "Take your time, sweetie. Even a queen gets to ponder her next move.", "A tiny diary moment, " + n + ". What feels true to you?", "Isii’s next question has arrived. A sip of coffee for courage?"][s % 4]} ${j >= requiredCount ? "Only if you fancy it — this one’s optional." : "Question " + current + " of " + total + "."}`
                 : lines[s]}
           </div>
         </div>
@@ -319,7 +319,13 @@ export function Story({
         ) : null}
         {options.length > 0 && (
           <>
-            {!pre && <p>Tap all that fit.</p>}
+            {!pre && (
+              <p>
+                {(["0.0", "1.0", "5.0", "6.0", "9.0", "10.0", "13.7"].includes(key))
+                  ? "Isii may have already chosen a few favourites for you, sweetie. A tiny bit cheeky? Absolutely. Tap any choice to change it — thy board, thy rules!"
+                  : "Tap all that fit, sweetie. Isii is taking notes (and guarding the chocolates)."}
+              </p>
+            )}
             <div className="answers">
               {options.map((x, i) => {
                 const on = pre ? profile.gender === x : picked.includes(x);
@@ -399,7 +405,7 @@ export function Story({
               value={value}
               onChange={(e) => set(e.target.value)}
               placeholder={
-                s === 14 ? "Add a quote or note…" : "Or write your own…"
+                s === 14 ? "Dear diary… a little note for future Vihara" : "Tell Isii in your own words…"
               }
             />
             {j === 1 && s < 13 && (
@@ -408,7 +414,7 @@ export function Story({
                 type="button"
                 onClick={() => jump({ detail: 2 })}
               >
-                + Tell Pip more ({stages[s].q.length - 2} optional questions)
+                + Tell Isii more ({stages[s].q.length - 2} optional questions)
               </button>
             )}
           </>

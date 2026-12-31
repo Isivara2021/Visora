@@ -1,4 +1,4 @@
-export function Pip({ happy = false }: { happy?: boolean }) {
+export function Isii({ happy = false }: { happy?: boolean }) {
   return (
     <svg aria-hidden="true" className="pip" viewBox="0 0 180 164">
       <ellipse cx="89" cy="153" rx="46" ry="7" fill="#dcd4f7" />

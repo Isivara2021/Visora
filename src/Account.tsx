@@ -52,7 +52,7 @@ export function Auth({ reset = false }: { reset?: boolean }) {
         }
       }}
     >
-      <h2>{reset ? "New password" : "Welcome to Visora"}</h2>
+      <h2>{reset ? "New password" : "Welcome to Vihara's Vision Board"}</h2>
       {!reset && (
         <label>
           Email
