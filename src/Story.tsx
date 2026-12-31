@@ -1,5 +1,5 @@
 import { ArrowLeft, ArrowRight, Check, Star, X } from "lucide-react";
-import { Pip } from "./Pip";
+import { Isii } from "./Pip";
 import type { Draft } from "./core";
 import stages from "./questions.json";
 import styles from "./styles.json";
@@ -146,17 +146,17 @@ export function Story({
     j = d.detail ?? 0,
     n = profile.name?.trim() || "friend";
   const lines = [
-    `Hey ${n}! A postcard just arrived from future you. The door on the front swings open… Who’s stepping through?`,
-    `${a["0.0"]?.includes("Explorer") ? "An explorer! Grab the map." : "Come on in, " + n + "!"} It’s five years from today. Take a look around.`,
+    `Hey ${n}! A postcard just arrived from future you. The door on the front swings open… Who’s stepping through? Isii hopes she brought coffee.`,
+    `${a["0.0"]?.includes("Explorer") ? "An explorer! Grab the map." : "Come on in, " + n + "!"} It’s five years from today. Take a look around — no chess clock, just good timing.`,
     `A little workshop has your name on it, ${n}. Let’s draw a path from today to your dream job.`,
     "Behind the workshop, a well sparkles with coins. Each one stands for something you want to make possible.",
     `A hidden library! Every book teaches you a new skill, ${n}. Pick a shelf.`,
-    "Inside a book you find a train ticket. The destination is blank.",
+    "Inside a book you find a train ticket. The destination is blank, which is thrilling — and mildly suspicious. Pack the dancing shoes.",
     `${a["5.0"] ? "First stop, " + a["5.0"].split(", ")[0].slice(0, 35) + "!" : "We’ve arrived!"} There’s a sunny park just outside the station.`,
     `Look, ${n}! Someone spread a picnic blanket under the trees. Save a seat for your favorite people.`,
     "A path leads from the picnic to a front door. The key in your pocket fits perfectly.",
     `Good morning, ${n}! Sunlight slips through the curtains${a["8.0"] ? " of your new home" : ""}. You have an hour all to yourself.`,
-    "You spot a spare room with a big empty table. There’s space for a new hobby here.",
+    "You spot a spare room with a big empty table. There’s space for a diary, a chessboard, and one extremely serious coffee ceremony.",
     "The market is open! Find something that makes your new life a little more fun.",
     `In a shop window, future ${n} smiles back. What helped you become that person?`,
     "The postcard is filling up with sketches. Let’s give your world some color.",
@@ -282,13 +282,13 @@ export function Story({
             : "Chapter " + (s + 1) + "  ·  " + chapters[s]}
         </small>
         <div className="guide">
-          <Pip happy={(!!picked.length && !pre) || intro === 2} />
+          <Isii happy={(!!picked.length && !pre) || intro === 2} />
           <div>
             {pre
               ? [
-                  "Hi! I’m Pip. I found a postcard from the future. Is it yours?",
-                  `Nice to meet you, ${n}! Let’s fill in your travel pass.`,
-                  `One last detail, ${n}. Then we’ll open the postcard!`,
+                  "Hi! I’m Isii. I found a postcard from the future. Is it yours, Vihara?",
+                  `Nice to meet you, ${n}! Let’s fill in your travel pass — coffee in one hand, grand plans in the other.`,
+                  `One last detail, ${n}. Then we’ll open the postcard and let the diary-worthy plot begin!`,
                 ][intro]
               : j
                 ? `Let’s zoom in, ${n}. ${j >= requiredCount ? "This one’s optional." : "Question " + current + " of " + total + "."}`
@@ -408,7 +408,7 @@ export function Story({
                 type="button"
                 onClick={() => jump({ detail: 2 })}
               >
-                + Tell Pip more ({stages[s].q.length - 2} optional questions)
+                + Tell Isii more ({stages[s].q.length - 2} optional questions)
               </button>
             )}
           </>

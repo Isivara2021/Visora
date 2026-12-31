@@ -11,7 +11,7 @@ import {
   type Photo,
 } from "./core";
 import { Story } from "./Story";
-import { Pip } from "./Pip";
+import { Isii } from "./Pip";
 export function Upload({
   user,
   add,
@@ -150,8 +150,8 @@ export default function Discover({
     return <Story {...{ d, change, user }} />;
   return (
     <main className="panel review">
-      <Pip happy />
-      <h2>Your postcard is ready, {d.profile?.name}!</h2>
+      <Isii happy />
+      <h2>Vihara's postcard is ready, {d.profile?.name}!</h2>
       <button onClick={() => change({ ...d, intro: 0 })}>
         Edit travel pass
       </button>
@@ -202,7 +202,7 @@ export default function Discover({
       </label>
       <button onClick={() => go(15)}>Previous</button>
       <button disabled={busy} className="primary" onClick={() => create(true)}>
-        {busy ? "Creating…" : "CREATE MY VISION BOARD"}
+        {busy ? "Brewing Vihara's board…" : "CREATE VIHARA'S VISION BOARD"}
       </button>
       <button disabled={busy} onClick={() => create(false)}>
         Create manually without AI
