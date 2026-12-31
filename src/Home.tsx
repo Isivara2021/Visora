@@ -103,9 +103,9 @@ export default function Home({
             <Sparkles size={16} /> A VISION BOARD ADVENTURE
           </small>
           <h1>
-            Dream big.
+            Dream sweetly, Vihara.
             <br />
-            <em>Start small.</em>
+            <em>Isii’s got the map.</em>
           </h1>
           <p>
             Join Isii on a trip to your future, where coffee is strong, the

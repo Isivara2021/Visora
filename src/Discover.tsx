@@ -151,7 +151,8 @@ export default function Discover({
   return (
     <main className="panel review">
       <Isii happy />
-      <h2>Vihara's postcard is ready, {d.profile?.name}!</h2>
+      <h2>Your dreams are all here, sweetie!</h2>
+      <p>Isii’s final little check, Vihara: does this feel like you? Give it a twirl, make your next move, and let’s turn these diary pages into your vision board.</p>
       <button onClick={() => change({ ...d, intro: 0 })}>
         Edit travel pass
       </button>
