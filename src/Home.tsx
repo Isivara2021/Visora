@@ -110,6 +110,8 @@ export default function Home({
           <p>
             Join Isii on a trip to your future, where coffee is strong, the
             passport is always half-packed, and every dance break is strategic.
+            Expect chocolates, roses, flowers, chess moves, and little adventures
+            — Isii has quite the itinerary for you, sweetie.
             Pick your favorite moments and turn them into Vihara's vision
             board with AI.
           </p>

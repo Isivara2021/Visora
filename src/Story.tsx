@@ -44,16 +44,16 @@ const icons = [
 ];
 const choices = [
   "Dreamer|Creator|Explorer|Caregiver|Leader",
-  "Slow living|City energy|Family time|Independence",
+  "Slow living|City energy|Family time|Independence|Coffee|Chocolates|Roses|Flowers",
   "Student|Employed|Freelance|Business owner|In transition",
   "Savings|Debt freedom|Home ownership|Generosity",
   "Languages|Design|Technology|Leadership",
-  "Italy|Japan|France|Iceland|Indonesia",
+  "Italy|Japan|France|Iceland|Indonesia|Travelling|Adventures",
   "Yoga|Walking|Running|Swimming|Dance",
   "Close friendships|Community|Romance|Family",
   "A country cottage|City apartment|Beach house",
   "Sunrise|Coffee|Journaling|Meditation",
-  "Painting|Writing|Gardening|Photography",
+  "Painting|Writing|Gardening|Photography|Dancing",
   "Art|Books|A camera|A car",
   "Confidence|Curiosity|Patience|Gratitude",
   "",
@@ -103,7 +103,7 @@ const art = [
   "Film grain|Golden hour|Black and white|Candid|Aerial|Close-ups",
   "Calm|Energetic|Nostalgic|Romantic|Bold|Dreamy",
   "Scrapbook|Magazine|Panorama",
-  "Tape|Stars|Flowers|Hearts|Postmarks|Minimal",
+  "Tape|Stars|Flowers|Roses|Hearts|Postmarks|Minimal",
 ];
 const priorities = [
   "",
@@ -319,7 +319,13 @@ export function Story({
         ) : null}
         {options.length > 0 && (
           <>
-            {!pre && <p>Tap all that fit.</p>}
+            {!pre && (
+              <p>
+                {(["0.0", "1.0", "5.0", "6.0", "9.0", "10.0", "13.7"].includes(key))
+                  ? "Isii may have already chosen a few favourites for you, sweetie. A tiny bit cheeky? Absolutely. Tap any choice to change it — thy board, thy rules!"
+                  : "Tap all that fit, sweetie. Isii is taking notes (and guarding the chocolates)."}
+              </p>
+            )}
             <div className="answers">
               {options.map((x, i) => {
                 const on = pre ? profile.gender === x : picked.includes(x);

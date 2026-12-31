@@ -39,7 +39,21 @@ export type Draft = {
   photos: Photo[];
   template: number;
 };
-export const initial: Draft = { step: 0, answers: {}, photos: [], template: 0 };
+export const initial: Draft = {
+  step: 0,
+  profile: { name: "Vihara" },
+  answers: {
+    "0.0": "Dreamer, Explorer",
+    "1.0": "Adventure, Coffee, Chocolates, Roses, Flowers",
+    "5.0": "Travelling, Adventures",
+    "6.0": "Dance",
+    "9.0": "Coffee, Journaling",
+    "10.0": "Writing, Chess, Dancing",
+    "13.7": "Flowers, Roses",
+  },
+  photos: [],
+  template: 0,
+};
 export const names =
   "Old Money Elegance|Dark Academia|Minimalist Dreams|Luxury Lifestyle|Soft Neutral|Vintage Journal|Travel Dreams|Career Ambitions|Wellness and Balance|Romantic Life|European Summer|Modern Editorial|Cottagecore|Monochrome|Pinterest Collage".split(
     "|",
