@@ -19,17 +19,23 @@ export type Board = {
   template: number;
   photos: Photo[];
   lines: string[];
+  quotes?: string[];
+  themes?: string[];
+  height?: number;
   design?: string[];
   canvas?: object;
   plan?: {
     colorPalette: string[];
     layoutSuggestion: string;
+    quotes?: string[];
+    affirmations?: string[];
     decorations: string[];
   };
   preview?: string;
   date: number;
 };
 export type Draft = {
+  version?: number;
   profile?: { name?: string; gender?: string; custom?: string; age?: string };
   intro?: number;
   detail?: number;
@@ -40,6 +46,7 @@ export type Draft = {
   template: number;
 };
 export const initial: Draft = {
+  version: 2,
   step: 0,
   profile: { name: "Vihara" },
   answers: {
@@ -49,7 +56,7 @@ export const initial: Draft = {
     "6.0": "Dance",
     "9.0": "Coffee, Journaling",
     "10.0": "Writing, Chess, Dancing",
-    "13.7": "Flowers, Roses",
+    "13.3": "Flowers",
   },
   photos: [],
   template: 0,
@@ -77,6 +84,7 @@ export function board(
   lines: string[] = [],
 ): Board {
   return {
+    height: 1250,
     id: crypto.randomUUID(),
     title,
     template,
@@ -106,14 +114,32 @@ export async function remove(id: string, user: string) {
   if (!user) return del("board:" + id);
   check(await db!.from("vision_boards").delete().eq("id", id));
 }
+function resume(d: Draft = initial): Draft {
+  if (d.version === 2) return d;
+  const a = d.answers;
+  return {
+    ...d,
+    version: 2,
+    detail: 0,
+    answers: {
+      ...a,
+      "2.0": a["2.1"] || "",
+      "13.0": a["13.1"] || "",
+      "13.1": a["13.3"] || "",
+      "13.2": a["13.6"] || "",
+      "13.3": a["13.7"]?.split(", ")[0] || "",
+      "15.1": a["15.5"] || "",
+    },
+  };
+}
 export async function draft(user: string): Promise<Draft> {
-  if (!user) return (await get("draft")) || initial;
+  if (!user) return resume(await get("draft"));
   const r = await db!
     .from("questionnaire_responses")
     .select("payload")
     .maybeSingle();
   check(r);
-  return r.data?.payload || initial;
+  return resume(r.data?.payload || initial);
 }
 export async function persist(payload: Draft, user: string) {
   if (!user) return set("draft", payload);

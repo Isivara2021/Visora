@@ -51,6 +51,9 @@ export default function Discover({
   user: string;
 }) {
   const { step, answers, photos, template } = d;
+  const themes = stages
+    .slice(0, 13)
+    .map((_, i) => answers[i + ".0"]?.trim() || "");
   const [busy, setBusy] = useState(false),
     [error, report] = useState(""),
     [aiImages, request] = useState(false);
@@ -64,27 +67,9 @@ export default function Discover({
     try {
       let b = board(
         template,
-        answers["15.5"] || answers["15.0"] || "Vihara’s adventures",
+        answers["15.1"]?.trim() || "Vihara’s adventures",
         photos,
-        [
-          ...new Set(
-            [
-              "15.1",
-              "15.6",
-              "14.0",
-              "15.2",
-              "15.3",
-              "1.0",
-              "2.1",
-              "5.1",
-              "9.0",
-              "12.0",
-              "0.0",
-            ]
-              .map((k) => answers[k])
-              .filter(Boolean),
-          ),
-        ],
+        themes.filter(Boolean),
       );
       if (ai) {
         const input = Object.fromEntries(
@@ -110,7 +95,7 @@ export default function Discover({
           return;
         b = board(
           template,
-          plan.boardTitle,
+          answers["15.1"]?.trim() || plan.boardTitle,
           [...photos, ...images],
           [
             plan.priorities[0],
@@ -122,23 +107,24 @@ export default function Discover({
         );
         Object.assign(b, { plan });
       }
-      b.design = [
-        ...Array.from({ length: 8 }, (_, i) => answers["13." + i] || ""),
-        ...[
-          "15.0",
-          "5.0",
-          "5.1",
-          "8.0",
-          "6.0",
-          "9.0",
-          "2.1",
-          "12.0",
-          "11.0",
-          "1.0",
-          "15.2",
-          "15.3",
-        ].map((k) => answers[k] || ""),
+      b.themes = themes;
+      b.quotes = [
+        answers["14.0"] || "",
+        ...(b.plan?.quotes || []),
+        ...(b.plan?.affirmations || []),
       ];
+      b.design = [
+        "",
+        answers["13.0"],
+        "",
+        answers["13.1"],
+        "",
+        "",
+        answers["13.2"],
+        answers["13.3"],
+        answers["15.0"],
+        ...themes,
+      ].map((x) => x || "");
       await open(b);
     } catch (e) {
       report(String(e));
@@ -146,21 +132,15 @@ export default function Discover({
       setBusy(false);
     }
   }
-  if ((d.intro ?? 0) < 3 || step < 16)
-    return <Story {...{ d, change, user }} />;
+  if (step < 16) return <Story {...{ d, change, user }} />;
   return (
     <main className="panel review">
       <Isii happy />
       <h2>Your dreams are all here, sweetie!</h2>
-      <p>Isii’s final little check, Vihara: does this feel like you? Give it a twirl, make your next move, and let’s turn these diary pages into your vision board.</p>
-      <button onClick={() => change({ ...d, intro: 0 })}>
-        Edit travel pass
-      </button>
       <p>
-        {d.profile?.gender === "Self-describe"
-          ? d.profile.custom
-          : d.profile?.gender}{" "}
-        · {d.profile?.age}
+        Isii’s final little check, Vihara: does this feel like you? Give it a
+        twirl, make your next move, and let’s turn these diary pages into your
+        vision board.
       </p>
       {stages.map((s, i) => (
         <div key={i}>
