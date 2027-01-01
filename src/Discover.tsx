@@ -127,7 +127,7 @@ export default function Discover({
       ].map((x) => x || "");
       await open(b);
     } catch (e) {
-      report(String(e));
+      report(e instanceof Error ? e.message : String(e));
     } finally {
       setBusy(false);
     }

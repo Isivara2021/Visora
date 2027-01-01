@@ -6,8 +6,65 @@ test("all discovery stages and final review inputs", () => {
   assert.equal(stages.length, 16);
   assert.deepEqual(
     stages.map((s) => s.q.length),
-    [6, 6, 6, 5, 5, 6, 5, 5, 6, 5, 5, 5, 5, 8, 1, 7],
+    [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 4, 1, 2],
   );
+});
+test("Gemini outages retry planning once and preserve plans on image failure", async (t) => {
+  process.env.GEMINI_API_KEY = "test-only";
+  process.env.GEMINI_IMAGE_MODEL = "fixture";
+  delete process.env.PEXELS_API_KEY;
+  delete process.env.UNSPLASH_ACCESS_KEY;
+  const plan = Object.fromEntries(
+    Object.keys(schema.shape).map((key) => [key, ["idea"]]),
+  );
+  Object.assign(plan, {
+    boardTitle: "Dreams",
+    personalitySummary: "Creative",
+    layoutSuggestion: "Journal",
+    colorPalette: ["#ffffff", "#000000"],
+  });
+  const down = () =>
+    new Response(null, { status: 503, headers: { "Retry-After": "0" } });
+  const replies = [
+    down(),
+    down(),
+    down(),
+    Response.json({
+      candidates: [{ content: { parts: [{ text: JSON.stringify(plan) }] } }],
+    }),
+    down(),
+  ];
+  t.mock.method(globalThis, "fetch", async () => replies.shift());
+  let status, body;
+  const run = () =>
+    generate(
+      {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        socket: { remoteAddress: "fixture" },
+        body: {
+          input: { goal: "Travel" },
+          template: "Journal",
+          aiImages: true,
+        },
+      },
+      {
+        writeHead(s) {
+          status = s;
+        },
+        end(data) {
+          body = JSON.parse(data);
+        },
+      },
+    );
+  await run();
+  assert.equal(status, 503);
+  assert.match(body.error, /temporarily unavailable/);
+  await run();
+  assert.equal(status, 200);
+  assert.equal(body.plan.boardTitle, "Dreams");
+  assert.match(body.warning, /image generation/);
+  assert.equal(replies.length, 0);
 });
 test("rejects empty or incomplete plans", () => {
   for (const p of [{}, null, { boardTitle: " " }, { colorPalette: ["red"] }])
