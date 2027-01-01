@@ -19,11 +19,19 @@ export const schema = z.object({
   decorations: list,
 });
 const env = process.env;
-async function call(url: string, options: RequestInit) {
-  const r = await fetch(url, {
-    ...options,
-    signal: AbortSignal.timeout(26000),
-  });
+class Unavailable extends Error {}
+async function call(url: string, options: RequestInit, retryPlan = false) {
+  const signal = AbortSignal.timeout(26000);
+  let r = await fetch(url, { ...options, signal });
+  if (r.status === 503 && retryPlan) {
+    const delay = Number(r.headers.get("retry-after") ?? 1);
+    if (delay >= 0 && delay <= 3) {
+      await r.body?.cancel();
+      await new Promise((resolve) => setTimeout(resolve, delay * 1000));
+      r = await fetch(url, { ...options, signal });
+    }
+  }
+  if (r.status === 503) throw new Unavailable();
   if (!r.ok)
     throw Error(
       r.status === 429
@@ -50,6 +58,7 @@ async function gemini(model: string, prompt: string, image = false) {
           : { responseMimeType: "application/json", maxOutputTokens: 4096 },
       }),
     },
+    !image,
   );
   const parts = data.candidates?.[0]?.content?.parts;
   if (!parts?.length) throw Error("Gemini returned no content.");
@@ -155,14 +164,26 @@ export default async function generate(
     );
     if (typeof result === "string") throw Error("Unexpected plan");
     const images = [];
-    if (aiImages)
-      images.push({
-        src: await gemini(
-          env.GEMINI_IMAGE_MODEL!,
-          "Editorial photograph, no text: " + result.imageSearchQueries[0],
-          true,
-        ),
-      });
+    let imageWarning = "";
+    if (aiImages) {
+      try {
+        images.push({
+          src: await gemini(
+            env.GEMINI_IMAGE_MODEL!,
+            "Editorial photograph, no text: " + result.imageSearchQueries[0],
+            true,
+          ),
+        });
+      } catch (error) {
+        if (
+          !(error instanceof Unavailable) &&
+          !(error instanceof Error && error.name === "TimeoutError")
+        )
+          throw error;
+        imageWarning =
+          "Gemini image generation is temporarily unavailable. Your plan is ready. ";
+      }
+    }
     const searches = await Promise.allSettled(
       result.imageSearchQueries.slice(images.length, 5).map(photo),
     );
@@ -172,13 +193,22 @@ export default async function generate(
       plan: result,
       images,
       warning:
-        images.length < 5
+        imageWarning ||
+        (images.length < 5
           ? "Only " +
             images.length +
             " images available. Check photo provider keys, quotas or search results."
-          : "",
+          : ""),
     });
   } catch (e) {
+    if (
+      e instanceof Unavailable ||
+      (e instanceof Error && e.name === "TimeoutError")
+    )
+      return send(503, {
+        error:
+          "Gemini is temporarily unavailable. Try again later or choose Create manually without AI to use your answers now.",
+      });
     send(400, {
       error:
         e instanceof z.ZodError

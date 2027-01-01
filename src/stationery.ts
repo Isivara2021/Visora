@@ -70,3 +70,22 @@ export function strip(w: number) {
     `<rect width="100%" height="100%" fill="#241f1c"/>${repeat(Math.floor(w / 23), (i) => `<rect x="${i * 23 + 7}" y="6" width="12" height="10" rx="2" fill="#e9dcc4"/>`)}`,
   );
 }
+export function landscapes() {
+  return [
+    ["#ebae89", "#a44c3f", "#543743"],
+    ["#9dbebf", "#38727a", "#14364a"],
+    ["#eac990", "#878851", "#334733"],
+  ].map(([sky, hill, land], i) =>
+    print(
+      200,
+      200,
+      `
+ <rect width="200" height="200" fill="${sky}"/>
+ <circle cx="${48 + i * 49}" cy="${62 + i * 12}" r="34" fill="#fff2c7"/>
+ <path d="M0 125 L${45 + i * 38} 61 L166 135 L200 91 V200 H0" fill="${hill}"/>
+ <path d="M0 ${96 + i * 22} Q72 190 200 ${112 - i * 16} V200 H0" fill="${land}"/>
+ ${repeat(7, (j) => `<path d="M${10 + j * 8} ${151 + j * 7} q50 -16 135 -5" stroke="#ffedc9" fill="none" opacity=".55"/>`)}
+ ${repeat(3, (j) => `<path d="M${114 - i * 33 + j * 16} ${24 + j * 10} q6 -3 10 4 q4 -7 11 -6" fill="none" stroke="${land}" stroke-width="2"/>`)}`,
+    ),
+  );
+}

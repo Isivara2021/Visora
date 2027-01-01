@@ -17,7 +17,7 @@ import {
   type Photo,
 } from "./core";
 import { Upload } from "./Discover";
-import { compose, picture, W, H } from "./layout";
+import { compose, picture, W, H as boardHeight } from "./layout";
 export default function Editor({
   b,
   user,
@@ -27,6 +27,7 @@ export default function Editor({
   user: string;
   save: (b: Board) => Promise<void>;
 }) {
+  const [H, setHeight] = useState(b.height ?? (b.canvas ? 820 : boardHeight));
   const wrap = useRef<HTMLDivElement>(null);
   const [c, set] = useState<Canvas>(),
     [selected, pick] = useState<FabricObject>(),
@@ -41,6 +42,7 @@ export default function Editor({
   const snapshot = (cv: Canvas) =>
     JSON.stringify({
       template: model.current.template,
+      boardHeight: cv.getHeight(),
       ...cv.toObject([
         "lockMovementX",
         "lockMovementY",
@@ -54,6 +56,7 @@ export default function Editor({
     clearTimeout(timer.current);
     const next = {
       ...model.current,
+      height: cv.getHeight(),
       canvas: JSON.parse(snapshot(cv)),
       preview: cv.toDataURL({ format: "jpeg", multiplier: 0.3 }),
     };
@@ -123,7 +126,7 @@ export default function Editor({
     obs.observe(wrap.current!);
     resize();
     return () => obs.disconnect();
-  }, [c, zoom]);
+  }, [c, zoom, H]);
   async function undo(redo = false) {
     if (!c) return;
     const h = history.current,
@@ -135,6 +138,11 @@ export default function Editor({
     const data = JSON.parse(h.at(-1)!);
     model.current.template = data.template;
     await c.loadFromJSON(data);
+    c.setDimensions(
+      { width: W, height: data.boardHeight },
+      { backstoreOnly: true },
+    );
+    setHeight(data.boardHeight);
     c.requestRenderAll();
     void flush(c);
   }
@@ -352,6 +360,11 @@ export default function Editor({
               )
                 try {
                   await compose(c, model.current, t);
+                  c.setDimensions(
+                    { width: W, height: boardHeight },
+                    { backstoreOnly: true },
+                  );
+                  setHeight(boardHeight);
                   model.current.template = t;
                   record(c);
                 } catch (e) {

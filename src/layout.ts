@@ -1,8 +1,15 @@
-import { bouquet, ticket, postmark, strip, print } from "./stationery";
+import {
+  landscapes,
+  bouquet,
+  ticket,
+  postmark,
+  strip,
+  print,
+} from "./stationery";
 import { Canvas, FabricImage, Textbox, Rect, Shadow } from "fabric";
 import { type Board, colors, fonts, sample } from "./core";
 export const W = 1200,
-  H = 820;
+  H = 1250;
 export function picture(src: string) {
   return FabricImage.fromURL(src, { crossOrigin: "anonymous" });
 }
@@ -108,6 +115,7 @@ export async function compose(c: Canvas, b: Board, t: number) {
     ...new Set([
       ...b.photos.map((p) => p.src),
       ...pool.map((i) => sample(i).src),
+      ...landscapes(),
     ]),
   ];
   const flip = (seed + t + Math.floor(t / 3)) % 2 === 1 && mode !== 1;
@@ -116,10 +124,13 @@ export async function compose(c: Canvas, b: Board, t: number) {
   const ctx = tile.getContext("2d", { willReadFrequently: true })!;
   const signatures: Uint8ClampedArray[] = [];
   const unique: FabricImage[] = [];
-  for (let start = 0; unique.length < 6 && start < sources.length;) {
-    const batch = sources.slice(start, start + 6 - unique.length);
+  for (let start = 0; unique.length < 12 && start < sources.length;) {
+    const batch = sources.slice(start, start + 12 - unique.length);
     start += batch.length;
-    for (const image of await Promise.all(batch.map(picture))) {
+    for (const image of await Promise.all(
+      batch.map((src) => picture(src).catch(() => null)),
+    )) {
+      if (!image) continue;
       ctx.clearRect(0, 0, 12, 12);
       ctx.drawImage(image.getElement(), 0, 0, 12, 12);
       const pixels = ctx.getImageData(0, 0, 12, 12).data;
@@ -135,8 +146,20 @@ export async function compose(c: Canvas, b: Board, t: number) {
       unique.push(image);
     }
   }
+  if (unique.length < 12)
+    throw Error("Could not load all board images. Please retry.");
+  const slots = [
+    ...layouts[mode],
+    ...Array.from({ length: 6 }, (_, i) => [
+      110 + 196 * i,
+      937,
+      178,
+      178,
+      mode ? 0 : i % 2 ? 2 : -2,
+    ]),
+  ];
   const photos = await Promise.all(
-    layouts[mode].map(async ([x, y, w, h, angle], i) => {
+    slots.map(async ([x, y, w, h, angle], i) => {
       const img = unique[i],
         scale = Math.max(w / img.width, h / img.height);
       return img.set({
@@ -191,7 +214,7 @@ export async function compose(c: Canvas, b: Board, t: number) {
   ) {
     if (!value) return;
     const o = new Textbox(
-      value.length > 110 ? value.slice(0, 107) + "…" : value,
+      y<1150 && value.length > 110 ? value.slice(0, 107) + "…" : value,
       {
         left: x,
         top: y,
@@ -210,6 +233,7 @@ export async function compose(c: Canvas, b: Board, t: number) {
   const paper = "#fffaf0",
     dark = "#32281e",
     minimal = d[7]?.includes("Minimal");
+  const floral=!d[7]||d[7].includes("Flowers");
   const ornaments: Promise<FabricImage>[] = [];
   function art(src: string, x: number, y: number, width: number, angle = 0) {
     ornaments.push(
@@ -265,15 +289,22 @@ export async function compose(c: Canvas, b: Board, t: number) {
     focus = d[8] || (b.plan ? l[0] : d[13]) || "",
     goals =
       focus === b.title ? "" : focus.split(", ").slice(0, 5).join("   ·   ");
-  const quote =
-    (b.plan
-      ? l[1]
-      : l.find(
-          (x) =>
-            x !== focus &&
-            x !== b.title &&
-            !/^(Dreamer, Explorer|Coffee, Journaling)$/.test(x),
-        )) || "A little more of what I love";
+  const quotes = [
+    ...new Set(
+      [
+        ...(b.quotes || []),
+        ...(b.plan?.quotes || []),
+        "A little more of what I love",
+        "I can begin before I feel ready.",
+        "I’ll take the scenic route.",
+        "Small joys deserve a whole page.",
+        "I’m allowed to change my mind.",
+      ]
+        .map((x) => x.trim())
+        .filter(Boolean),
+    ),
+  ].slice(0, 5);
+  const quote = "“"+quotes[0]+"”";
   if (!mode) {
     rect(600, 418, 447, 315, paper, -2, true);
     rect(600, 262, 136, 33, accent, 3);
@@ -312,44 +343,45 @@ export async function compose(c: Canvas, b: Board, t: number) {
     );
     rect(x, mode === 1 ? 350 : 184, w, 2, ink);
   }
-  const captions = [
-    ...new Set([d[18], d[19], b.plan ? l[2] : d[12], ...l, d[15]]),
-  ]
-    .filter(
-      (x) =>
-        x && ![quote, focus, b.title, "Dreamer, Explorer", "Dance"].includes(x),
-    )
-    .slice(0, 2);
   if (!minimal) {
     if (mode === 1) {
       art(strip(1128), 600, 655, 1128);
       art(strip(1128), 600, 799, 1128);
-      art(bouquet(t === 1 ? "#a53d53" : "#ce6571"), 530, 349, 159, 16);
+      if(floral)art(bouquet(t === 1 ? "#a53d53" : "#ce6571"), 530, 349, 159, 16);
       art(ticket(wine), 154, 584, 245, -9);
       art(postmark, 1113, 316, 140, -12);
     } else if (mode === 2) {
-      art(bouquet("#da786b"), 851, 519, 174, 24);
+      if(floral)art(bouquet("#da786b"), 851, 519, 174, 24);
       art(ticket(wine), 338, 555, 228, -11);
       art(postmark, 1040, 128, 168, 9);
     } else {
-      art(bouquet("#ca5861"), 866, 552, 170, 19);
+      if(floral)art(bouquet("#ca5861"), 866, 552, 170, 19);
       art(ticket(wine), 270, 465, 215, -12);
-      art(bouquet("#e9a48b"), 50, 289, 116, -21);
+      if(floral)art(bouquet("#e9a48b"), 50, 289, 116, -21);
     }
     c.add(...(await Promise.all(ornaments)));
   }
-  const notes =
-    captions.length || minimal
-      ? captions
-      : [d[12]?.includes("Dance") ? "One more dance ♡" : "Little joys ♡"];
-  for (const [i, v] of notes.entries()) {
-    const p = photos[(mode === 1 ? [2, 1] : [5, 3])[i]],
-      w = Math.min(251, p.getScaledWidth() - 20),
-      y = p.top + p.getScaledHeight() * 0.32,
-      angle = p.angle + (i ? 3 : -4),
-      h = v.length > 26 ? 65 : 44;
-    rect(p.left, y, w, h, paper, angle, true);
-    text(v, p.left, y, w - 14, 25, h - 6, fonts[3], dark, angle);
+  quotes.slice(1).forEach((q, i) => {
+    const x = 159 + i * 294;
+    rect(x, 1097, 276, 88, paper, 0, true);
+    rect(x, 1055, 276, 5, accent);
+    text("“" + q + "”", x, 1097, 252, 25, 72, d[3] ? font : fonts[3], dark);
+  });
+  const entries = (b.themes || []).filter(Boolean);
+  for (let i = 0; i < entries.length; i += 5) {
+    text(
+      entries
+        .slice(i, i + 5)
+        .map((v) => (v.length > 56 ? v.slice(0, 55) + "…" : v))
+        .join("   •   "),
+      600,
+      1166 + Math.floor(i / 5) * 30,
+      1150,
+      18,
+      27,
+      fonts[2],
+    );
   }
+  if (d[7] === "Hearts") text("♥", 600, 823, 40, 32, 36, fonts[0], wine);
   c.requestRenderAll();
 }
